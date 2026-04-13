@@ -1,0 +1,9 @@
+Timestamp,Type,Air_Temp,Process_Temp,RPM,Torque,Tool_Wear,Model,Result
+2026-03-18 21:54:20,L,298.9,308.6,1410,65.7,191,Random Forest,Machine Failure Detected
+2026-03-18 21:58:28,L,298.1,308.6,1410,65.7,191,Random Forest,Machine Failure Detected
+2026-03-18 21:59:13,L,298.9,308.6,2861,4.6,143,Logistic Regression,Machine Failure Detected
+2026-03-18 22:00:08,L,298.9,308.6,1455,41.3,208,XGboost,Machine Failure Detected
+2026-03-18 22:00:50,L,298.9,308.6,1466,32.1,189,Random Forest,Machine Operating Normally
+2026-03-18 22:01:35,H,298.8,308.6,1466,44.1,184,Logistic Regression,Machine Operating Normally
+2026-03-18 22:02:23,L,298.8,308.6,1924,22.1,193,XGboost,Machine Operating Normally
+2026-04-11 09:04:25,L,298.1,308.6,1550,42.8,0,Random Forest,Machine Operating Normally

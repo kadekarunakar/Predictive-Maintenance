@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f4f7fa; padding: 40px; color: #2c3e50; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; min-width: 800px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #edf2f7; font-size: 13px; }
+        th { background: #f8fafc; color: #4a5568; white-space: nowrap; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .status-failure { background: #ffebee; color: #d32f2f; }
+        .status-normal { background: #e8f5e9; color: #388e3c; }
+        .back-btn { text-decoration: none; color: #1e88e5; font-weight: bold; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        <h2><i class="fas fa-history"></i> Full Prediction History Logs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Type</th>
+                    <th>Air Temp (K)</th>
+                    <th>Proc Temp (K)</th>
+                    <th>RPM</th>
+                    <th>Torque (Nm)</th>
+                    <th>Tool Wear (min)</th>
+                    <th>Model</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history %}
+                <tr>
+                    <td>{{ row.Timestamp }}</td>
+                    <td>{{ row.Type }}</td>
+                    <td>{{ row.Air_Temp }}</td>
+                    <td>{{ row.Process_Temp }}</td>
+                    <td>{{ row.RPM }}</td>
+                    <td>{{ row.Torque }}</td>
+                    <td>{{ row.Tool_Wear }}</td>
+                    <td><small>{{ row.Model }}</small></td>
+                    <td>
+                        <span class="status-badge {{ 'status-failure' if 'Failure' in row.Result else 'status-normal' }}">
+                            {{ row.Result }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
